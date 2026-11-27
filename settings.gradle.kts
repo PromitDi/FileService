@@ -14,8 +14,10 @@ plugins {
 }
 
 include(":apps:api-gateway")
+include(":apps:storage-service")
 include(":libs:grpc-contracts")
 include(":libs:common-constants")
+
 
 
 
