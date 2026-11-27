@@ -10,6 +10,7 @@ dependencies {
 
 	implementation(libs.spring.kafka)
 	implementation(libs.minio)
+	implementation(platform(libs.grpc.bom))
 	implementation(libs.grpc.protobuf)
 	implementation(libs.grpc.stub)
 	implementation(libs.grpc.spring.boot.client)

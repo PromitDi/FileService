@@ -19,6 +19,7 @@ spring-kafka = { module = "org.springframework.kafka:spring-kafka", version.ref 
 minio = { module = "io.minio:minio", version.ref = "minio" }
 junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 
+grpc-bom = { module = "io.grpc:grpc-bom", version.ref = "grpc" }
 grpc-stub = { module = "io.grpc:grpc-stub", version.ref = "grpc" }
 grpc-protobuf = { module = "io.grpc:grpc-protobuf", version.ref = "grpc" }
 protobuf-java = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }

@@ -31,7 +31,8 @@ message FileListResponse {
 }
 
 message GetDownloadUrlRequest {
-  string file_id = 1;
+  string user_id = 1;
+  string file_id = 2;
 }
 
 message DownloadUrlResponse {

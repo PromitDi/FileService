@@ -1,9 +1,10 @@
 package com.secure.dto;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 public record FileResponseDto(
-        Long fileid,
+        UUID fileid,
         String fileName,
         String fileType,
         Long fileSize,

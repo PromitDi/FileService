@@ -1,5 +1,6 @@
 package com.secure.controller;
 
+import com.secure.dto.DownloadUrlDto;
 import com.secure.dto.FileResponseDto;
 import com.secure.service.ApiGatewayService;
 import org.slf4j.Logger;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/files")
@@ -27,12 +29,14 @@ public class ApiGatewayController {
 
     }
 
-    @GetMapping("{id}")
-    public FileResponseDto getFileId(
+    @GetMapping("{fileId}")
+    public DownloadUrlDto getFileId(
             @PathVariable
-            Long id
+            UUID fileId
     ){
-        return service.getFileId(id);
+        return new DownloadUrlDto(
+                service.getFileId(fileId)
+        );
 
     }
 }

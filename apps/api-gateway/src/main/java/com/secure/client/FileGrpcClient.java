@@ -18,7 +18,7 @@ public class FileGrpcClient {
     @GrpcClient("file-query-service")
     private FileQueryServiceGrpc.FileQueryServiceBlockingStub fileQueryStub;
 
-    public List<FileMetadataResponse> getAllFiles() {
+    public List<FileMetadataResponse> getAllFiles(String userId, Long page, Long page_off) {
         try {
             // 1. Собираем объект запроса (даже если он пустой)
             GetAllFilesRequest request = GetAllFilesRequest.newBuilder().build();
@@ -36,10 +36,11 @@ public class FileGrpcClient {
     }
 
     // Запрос №2: получить ссылку на скачивание по ID файла
-    public String getDownloadUrl(UUID fileId) {
+    public String getDownloadUrl(String userId, UUID fileId) {
         try {
             // 1. Собираем запрос и передаем туда ID в виде строки
             GetDownloadUrlRequest request = GetDownloadUrlRequest.newBuilder()
+                    .setUserId(userId)
                     .setFileId(fileId.toString())
                     .build();
 
